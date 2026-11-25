@@ -19,6 +19,26 @@ The API station metadata reports coverage beginning in 1979, whereas the
 station portal reports discharge availability from 1980. The notebook
 therefore starts the worked example on `1980-01-01`.
 
+## Scope of the second notebook
+
+`02_hydrological_analysis.ipynb` validates and joins the station discharge
+record with the GeoPackage exported by the catchment-delineation exercise. It
+then introduces data completeness, specific discharge, flow-duration curves,
+seasonal climatology and low-flow occurrence using a fixed $Q_{347}$ threshold.
+The stream network is clipped to the watershed before stream length and
+drainage density are calculated.
+
+For the Seyon example, the delineated area is about `100.2 km2`, compared with
+the `112 km2` reference area entered in the notebook. This difference is a
+useful teaching prompt: outlet snapping, DEM resolution, boundary definitions
+and the provenance of the reference area all require evaluation before a
+catchment-normalized hydrological quantity is interpreted.
+
+The worked example defines the station threshold as the mean of annual
+$Q_{347}$ values from complete years before 2000. This makes the threshold
+fixed when annual days below it are compared. The reference end year is an
+explicit teaching parameter, not a universal hydrological convention.
+
 ## Assigning other stations
 
 - Give each group a four-digit FOEN station number.
@@ -44,9 +64,6 @@ therefore starts the worked example on `1980-01-01`.
 
 Suggested later notebooks are:
 
-1. discharge distributions and flow-duration curves;
-2. annual and seasonal hydrographs and specific discharge;
-3. low-flow analysis, including $Q_{347}$ and days below threshold;
-4. recession-event identification and drainage-timescale estimation; and
-5. temporal trends and uncertainty.
+1. recession-event identification and drainage-timescale estimation; and
+2. temporal trends and uncertainty.
 

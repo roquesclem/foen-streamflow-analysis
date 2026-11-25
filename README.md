@@ -4,13 +4,15 @@ This teaching repository introduces hydrological time-series analysis using
 daily discharge observations from the Swiss Federal Office for the
 Environment (FOEN). The worked example is **station 2458, Seyon at Valangin**.
 
-The first notebook downloads the observations directly from the official FOEN
-Open Data API. Students can reuse the workflow for another FOEN catchment by
-changing one station-number variable.
+The first notebook downloads observations directly from the official FOEN
+Open Data API. The second combines the discharge record with a catchment
+GeoPackage produced by the companion catchment-delineation exercise. Students
+can reuse both notebooks for another FOEN catchment by changing the station
+number and input-folder paths.
 
-## First learning objectives
+## Learning objectives
 
-After completing the download notebook, students should be able to:
+After completing the two notebooks, students should be able to:
 
 - identify a FOEN gauging station and its data-coverage period;
 - explain the difference between an API query and a downloaded data file;
@@ -18,10 +20,14 @@ After completing the download notebook, students should be able to:
 - distinguish UTC timestamps from Swiss local calendar dates;
 - retain FOEN release-state information rather than discarding data quality;
 - identify missing dates and duplicate observations; and
-- save a reproducible raw-data table for later analysis.
+- save a reproducible raw-data table for later analysis;
+- verify record completeness and catchment metadata before calculating indices;
+- convert discharge to catchment-normalized runoff depth;
+- construct and interpret a flow-duration curve and seasonal climatology; and
+- calculate a fixed $Q_{347}$ threshold and the occurrence of low-flow days.
 
-Later notebooks can build on this dataset to analyse flow-duration curves,
-seasonality, low-flow indices, recession events and temporal trends.
+Later notebooks can build on this foundation to analyse recession events,
+drainage timescales and temporal trends.
 
 ## Worked example
 
@@ -37,13 +43,17 @@ Station information is available from the
 ## Use on EPFL Noto
 
 1. Clone the GitHub repository in JupyterLab.
-2. Open `notebooks/01_download_foen_discharge.ipynb`.
-3. Run the notebook from top to bottom.
-4. For an assigned catchment, replace `STATION_ID = "2458"` with the relevant
-   four-digit FOEN station number.
+2. Open `notebooks/01_download_foen_discharge.ipynb` and run it from top to
+   bottom.
+3. Open `notebooks/02_hydrological_analysis.ipynb`.
+4. Set `STATION_DATA_DIR` to the folder created by Notebook 1.
+5. Set `CATCHMENT_DIR` to the output folder created by the companion
+   catchment-delineation repository, then run Notebook 2 from top to bottom.
+6. For an assigned catchment, replace station-specific paths and the optional
+   verified reference area.
 
-The downloader itself uses only Python's standard library. The analysis cells
-use `pandas` and `matplotlib`.
+The downloader itself uses only Python's standard library. Notebook 2 also
+uses `pandas`, `NumPy`, `Matplotlib` and `GeoPandas`.
 
 ## Run locally
 
@@ -91,7 +101,7 @@ python -m ipykernel install --user \
 jupyter lab
 ```
 
-Open `notebooks/01_download_foen_discharge.ipynb` and select the kernel
+Open either notebook and select the kernel
 **Python (FOEN streamflow)**. In VS Code, the same environment can be selected
 directly from `.venv/Scripts/python.exe` on Windows or `.venv/bin/python` on
 macOS and Linux.
@@ -132,13 +142,21 @@ well below the API limit of 10,000 rows per query.
 ```text
 data/
   README.md
-  raw/                              # downloaded files, ignored by Git
+  raw/
+    2458_Seyon_Valangin/            # one generated folder per station
 notebooks/
   01_download_foen_discharge.ipynb
+  02_hydrological_analysis.ipynb
 scripts/
   download_foen_discharge.py
+outputs/                             # generated tables and figures; not tracked
 requirements.txt
 ```
+
+For the worked example, Notebook 2 expects the catchment output folder to
+contain `seyon_project.gpkg`. Its required layers are `watershed`, `streams`,
+`outlet_original` and `outlet_snapped`. The notebook reads these existing
+layers and does not repeat DEM processing or watershed delineation.
 
 ## Data source and acknowledgement
 

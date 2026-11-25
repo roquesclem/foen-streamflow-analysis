@@ -5,6 +5,8 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import re
+import unicodedata
 from datetime import date, datetime, time, timedelta, timezone
 from pathlib import Path
 from typing import Iterator
@@ -225,6 +227,14 @@ def fetch_daily_discharge(
     return metadata, rows
 
 
+def _safe_station_folder_name(station_id: str, metadata: dict) -> str:
+    labels = [station_id, metadata.get("riverName"), metadata.get("name")]
+    text = "_".join(str(label).strip() for label in labels if label)
+    text = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode("ascii")
+    text = re.sub(r"[^A-Za-z0-9]+", "_", text).strip("_")
+    return text or str(station_id).strip()
+
+
 def save_download(
     station_id: str,
     metadata: dict,
@@ -232,10 +242,11 @@ def save_download(
     *,
     output_dir: Path,
 ) -> tuple[Path, Path]:
-    output_dir.mkdir(parents=True, exist_ok=True)
     station_id = str(station_id).strip()
-    csv_path = output_dir / f"foen_{station_id}_daily_discharge.csv"
-    metadata_path = output_dir / f"foen_{station_id}_station_metadata.json"
+    station_dir = output_dir / _safe_station_folder_name(station_id, metadata)
+    station_dir.mkdir(parents=True, exist_ok=True)
+    csv_path = station_dir / f"foen_{station_id}_daily_discharge.csv"
+    metadata_path = station_dir / f"foen_{station_id}_station_metadata.json"
 
     fieldnames = list(rows[0])
     with csv_path.open("w", newline="", encoding="utf-8") as stream:
@@ -246,6 +257,7 @@ def save_download(
     metadata_output = {
         **metadata,
         "api_endpoint": API_ENDPOINT,
+        "station_folder": station_dir.name,
         "downloaded_at_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "observation_count": len(rows),
         "first_local_date": rows[0]["date"],
@@ -297,6 +309,7 @@ def _parse_args() -> argparse.Namespace:
         "--output-dir",
         type=Path,
         default=repository_root / "data" / "raw",
+        help="Parent directory in which a station-specific subfolder is created.",
     )
     parser.add_argument("--window-years", type=int, default=DEFAULT_WINDOW_YEARS)
     return parser.parse_args()

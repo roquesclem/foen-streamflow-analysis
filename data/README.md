@@ -1,13 +1,17 @@
 # Downloaded teaching data
 
-The notebook and command-line script write FOEN observations to `data/raw/`.
-The generated files are ignored by Git because they can be reproduced from the
-official API.
+The notebook and command-line script create one subfolder per station under
+`data/raw/`. Folder names combine the station number, river and station name,
+so records from several catchments can be kept without collisions. Generated
+files are ignored by Git because they can be reproduced from the official API.
 
-For station `2458`, the expected filenames are:
+For station `2458`, the expected structure is:
 
-- `foen_2458_daily_discharge.csv`;
-- `foen_2458_station_metadata.json`.
+```text
+data/raw/2458_Seyon_Valangin/
+  foen_2458_daily_discharge.csv
+  foen_2458_station_metadata.json
+```
 
 ## CSV fields
 
