@@ -12,12 +12,17 @@ means against the FOEN station page for the same dates.
 [Notebook 2: Analyse the catchment record](notebooks/02_hydrological_analysis.ipynb)
 combines the downloaded observations with the GeoPackage from the companion
 catchment-delineation exercise. It does not rerun the delineation. Students can
-reuse both notebooks for another FOEN station by changing the station number
+reuse the workflow for another FOEN station by changing the station number
 and input paths.
+
+[Notebook 3: Analyse one recession](notebooks/03_recession_analysis.ipynb)
+uses only the discharge CSV from Notebook 1. Select a year and a recession
+window, plot unsmoothed daily differences and Kirchner bin means in
+recession space, and manually adjust a linearized Boussinesq model.
 
 ## Learning objectives
 
-After completing the two notebooks, students should be able to:
+After completing the notebooks, students should be able to:
 
 - identify a FOEN gauging station and its data-coverage period;
 - explain the difference between an API query and a downloaded data file;
@@ -30,11 +35,11 @@ After completing the two notebooks, students should be able to:
 - convert discharge to catchment-normalized runoff depth;
 - compare mean monthly discharge and seasonal regimes using Pardé coefficients;
 - compare a selected year, including a partial year, with the daily seasonal climatology;
-- compare flow-duration curves over the full record and on either side of a reference year; and
-- calculate a fixed $Q_{347}$ threshold and the occurrence of low-flow days.
+- compare flow-duration curves over the full record and on either side of a reference year;
+- calculate a fixed $Q_{347}$ threshold and the occurrence of low-flow days; and
+- evaluate a hand-tuned drainage timescale for a single recession.
 
-Later notebooks can build on this foundation to analyse recession events,
-drainage timescales and temporal trends.
+Temporal trend estimation is outside the scope of these notebooks.
 
 ## Analysis settings
 
@@ -53,6 +58,11 @@ drainage timescales and temporal trends.
 
 Notebook 2 saves figures and tables under `outputs/<station_folder>/`,
 including `monthly_parde_coefficients.png` and its companion CSV.
+
+In Notebook 3, set `STATION_DATA_DIR` and `YEAR`, then choose the inclusive
+`EVENT_START` and `EVENT_END` dates. Change `TAU_DAYS` and `Q0_M3_S` and rerun
+the model cell to compare trial values. The model figure, daily-pair table
+and Kirchner bin statistics are saved under `outputs/<station_folder>/recession/`.
 
 ## Worked example
 
@@ -76,6 +86,8 @@ Station information is available from the
    catchment-delineation repository, then run Notebook 2 from top to bottom.
 6. For an assigned catchment, replace station-specific paths and the optional
    verified reference area.
+7. Open `notebooks/03_recession_analysis.ipynb` and set the station folder and
+   recession dates. This notebook can also be run directly after Notebook 1.
 
 The downloader itself uses only Python's standard library. Notebook 2 also
 uses `pandas`, `NumPy`, `Matplotlib` and `GeoPandas`.
@@ -126,7 +138,7 @@ python -m ipykernel install --user \
 jupyter lab
 ```
 
-Open either notebook and select the kernel
+Open a notebook and select the kernel
 **Python (FOEN streamflow)**. In VS Code, the same environment can be selected
 directly from `.venv/Scripts/python.exe` on Windows or `.venv/bin/python` on
 macOS and Linux.
@@ -172,6 +184,7 @@ data/
 notebooks/
   01_download_foen_discharge.ipynb
   02_hydrological_analysis.ipynb
+  03_recession_analysis.ipynb
 scripts/
   download_foen_discharge.py
 outputs/                             # generated tables and figures; not tracked

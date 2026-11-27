@@ -68,10 +68,17 @@ parameter, not a universal hydrological convention.
 - Why should missing dates remain missing rather than be filled with zero?
 - How might station relocation or rating-curve changes affect a long record?
 
-## Planned continuation
+## Scope of the third notebook
 
-Suggested later notebooks are:
+`03_recession_analysis.ipynb` uses the Seyon falling limb from 5 to 27 April
+2018. Students choose the date bounds and compare the observed recession with
+the late-time, linearized Boussinesq case ($b=1$). Rates are one-day finite
+differences assigned to the mean discharge of each pair. There is no smoothing,
+automated event detection or automatic fit.
 
-1. recession-event identification and drainage-timescale estimation; and
-2. temporal trends and uncertainty.
+Ask students to justify which late-time points guided their hand-tuned $\tau$
+and how adjusting $Q_0$ changes the modeled hydrograph without changing the
+model line in recession space.
+Changing the event bounds is a useful sensitivity exercise. The result is
+specific to the selected event and is not a station-wide estimate or a trend.
 
