@@ -4,11 +4,16 @@ This teaching repository introduces hydrological time-series analysis using
 daily discharge observations from the Swiss Federal Office for the
 Environment (FOEN). The worked example is **station 2458, Seyon at Valangin**.
 
-The first notebook downloads observations directly from the official FOEN
-Open Data API. The second combines the discharge record with a catchment
-GeoPackage produced by the companion catchment-delineation exercise. Students
-can reuse both notebooks for another FOEN catchment by changing the station
-number and input-folder paths.
+[Notebook 1: Download daily discharge](notebooks/01_download_foen_discharge.ipynb)
+downloads observations from the FOEN Open Data API and ends with a linear plot
+of the last 40 calendar days in the downloaded record. Use it to compare daily
+means against the FOEN station page for the same dates.
+
+[Notebook 2: Analyse the catchment record](notebooks/02_hydrological_analysis.ipynb)
+combines the downloaded observations with the GeoPackage from the companion
+catchment-delineation exercise. It does not rerun the delineation. Students can
+reuse both notebooks for another FOEN station by changing the station number
+and input paths.
 
 ## Learning objectives
 
@@ -19,15 +24,35 @@ After completing the two notebooks, students should be able to:
 - request daily mean discharge for a selected station and period;
 - distinguish UTC timestamps from Swiss local calendar dates;
 - retain FOEN release-state information rather than discarding data quality;
-- identify missing dates and duplicate observations; and
+- identify missing dates and duplicate observations;
 - save a reproducible raw-data table for later analysis;
 - verify record completeness and catchment metadata before calculating indices;
 - convert discharge to catchment-normalized runoff depth;
-- construct and interpret a flow-duration curve and seasonal climatology; and
+- compare mean monthly discharge and seasonal regimes using Pardé coefficients;
+- compare a selected year, including a partial year, with the daily seasonal climatology;
+- compare flow-duration curves over the full record and on either side of a reference year; and
 - calculate a fixed $Q_{347}$ threshold and the occurrence of low-flow days.
 
 Later notebooks can build on this foundation to analyse recession events,
 drainage timescales and temporal trends.
+
+## Analysis settings
+
+- `HIGHLIGHT_YEAR` selects the year overlaid on the long-term daily runoff
+  climatology. The notebook shows the available data even if the year is
+  incomplete, leaving missing dates blank.
+- `Q347_REFERENCE_END_YEAR` defaults to `2000`. The Pardé and flow-duration
+  comparisons split at that year: the earlier curve excludes it, and the
+  later curve includes it. The $Q_{347}$ threshold normally uses only the
+  earlier years.
+- The Pardé calculation requires fully observed calendar years and normalizes
+  each period by its own mean annual discharge. The two period-specific
+  flow-duration curves and the annual low-flow analysis use
+  `MIN_COMPLETE_DAYS` (365 by default); the solid full-record flow-duration
+  curve uses all available days.
+
+Notebook 2 saves figures and tables under `outputs/<station_folder>/`,
+including `monthly_parde_coefficients.png` and its companion CSV.
 
 ## Worked example
 

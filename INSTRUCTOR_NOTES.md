@@ -2,10 +2,10 @@
 
 ## Scope of the first notebook
 
-`01_download_foen_discharge.ipynb` deliberately stops after acquisition,
-metadata inspection, completeness checks and a raw-series plot. Hydrological
-indices should be introduced only after students have established what was
-downloaded and whether the record is suitable for analysis.
+`01_download_foen_discharge.ipynb` covers acquisition, metadata inspection
+and completeness checks. After inspecting the full record, students can
+compare the last 40 calendar days with the FOEN station page using a linear
+plot of daily means. Hydrological indices are introduced in Notebook 2.
 
 ## Expected Seyon result
 
@@ -23,10 +23,10 @@ therefore starts the worked example on `1980-01-01`.
 
 `02_hydrological_analysis.ipynb` validates and joins the station discharge
 record with the GeoPackage exported by the catchment-delineation exercise. It
-then introduces data completeness, specific discharge, flow-duration curves,
-seasonal climatology and low-flow occurrence using a fixed $Q_{347}$ threshold.
-The stream network is clipped to the watershed before stream length and
-drainage density are calculated.
+then introduces data completeness, specific discharge, monthly mean discharge
+and Pardé coefficients, daily seasonal climatology, flow-duration curves and
+low-flow occurrence using a fixed $Q_{347}$ threshold. The stream network is
+clipped to the watershed before stream length and drainage density are calculated.
 
 For the Seyon example, the delineated area is about `100.2 km2`, compared with
 the `112 km2` reference area entered in the notebook. This difference is a
@@ -34,16 +34,24 @@ useful teaching prompt: outlet snapping, DEM resolution, boundary definitions
 and the provenance of the reference area all require evaluation before a
 catchment-normalized hydrological quantity is interpreted.
 
-The worked example defines the station threshold as the mean of annual
-$Q_{347}$ values from complete years before 2000. This makes the threshold
-fixed when annual days below it are compared. The reference end year is an
-explicit teaching parameter, not a universal hydrological convention.
+The shared reference year defaults to 2000. The split curves compare years
+before 2000 with years from 2000 onward. For Pardé, only fully observed
+calendar years are used, and each curve is normalized by its own period's
+mean annual discharge. Ask students to distinguish changes in the seasonal
+pattern from changes in absolute discharge. The period-specific flow-duration
+curves instead follow the notebook's minimum-day rule (365 days by default).
+
+The fixed station threshold is the mean of annual $Q_{347}$ values from years
+that meet the minimum-day rule before the reference year. If there are none,
+the notebook uses all years that meet that rule. The cutoff is a teaching
+parameter, not a universal hydrological convention.
 
 ## Assigning other stations
 
 - Give each group a four-digit FOEN station number.
 - Prefer active river stations with a sufficiently long daily discharge
-  record.
+  record. For a two-period comparison, choose a cutoff with fully observed
+  years on both sides.
 - Check that `riverName`, `name`, coordinates and coverage match the intended
   catchment before analysing the CSV.
 - Some stations may expose more than one daily discharge series. The downloader
