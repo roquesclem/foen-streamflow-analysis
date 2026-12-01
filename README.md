@@ -13,7 +13,8 @@ means against the FOEN station page for the same dates.
 combines the downloaded observations with the GeoPackage from the companion
 catchment-delineation exercise. It does not rerun the delineation. Students can
 reuse the workflow for another FOEN station by changing the station number
-and input paths.
+and input paths. The two exercise cells cover runoff depth and pooled
+$Q_{347}$.
 
 [Notebook 3: Analyse one recession](notebooks/03_recession_analysis.ipynb)
 uses only the discharge CSV from Notebook 1. Select a year and a recession
@@ -33,10 +34,10 @@ After completing the notebooks, students should be able to:
 - save a reproducible raw-data table for later analysis;
 - verify record completeness and catchment metadata before calculating indices;
 - convert discharge to catchment-normalized runoff depth;
-- compare mean monthly discharge and seasonal regimes using Pardé coefficients;
+- calculate and interpret mean monthly discharge;
 - compare a selected year, including a partial year, with the daily seasonal climatology;
-- compare flow-duration curves over the full record and on either side of a reference year;
-- calculate a fixed $Q_{347}$ threshold and the occurrence of low-flow days; and
+- construct a flow-duration curve over the full record;
+- estimate $Q_{347}$ from the pooled daily record; and
 - evaluate a hand-tuned drainage timescale for a single recession.
 
 Temporal trend estimation is outside the scope of these notebooks.
@@ -46,18 +47,13 @@ Temporal trend estimation is outside the scope of these notebooks.
 - `HIGHLIGHT_YEAR` selects the year overlaid on the long-term daily runoff
   climatology. The notebook shows the available data even if the year is
   incomplete, leaving missing dates blank.
-- `Q347_REFERENCE_END_YEAR` defaults to `2000`. The Pardé and flow-duration
-  comparisons split at that year: the earlier curve excludes it, and the
-  later curve includes it. The $Q_{347}$ threshold normally uses only the
-  earlier years.
-- The Pardé calculation requires fully observed calendar years and normalizes
-  each period by its own mean annual discharge. The two period-specific
-  flow-duration curves and the annual low-flow analysis use
-  `MIN_COMPLETE_DAYS` (365 by default); the solid full-record flow-duration
-  curve uses all available days.
+- The monthly discharge means use only fully observed calendar years.
+  The coverage check uses `MIN_COMPLETE_DAYS` (365 by default). The
+  introductory flow-duration curve uses all available days.
 
-Notebook 2 saves figures and tables under `outputs/<station_folder>/`,
-including `monthly_parde_coefficients.png` and its companion CSV.
+The student version of Notebook 2 saves figures under
+`outputs/<station_folder>/figures/`, including the monthly discharge means
+and the introductory flow-duration curve.
 
 In Notebook 3, set `STATION_DATA_DIR` and `YEAR`, then choose the inclusive
 `EVENT_START` and `EVENT_END` dates. Change `TAU_DAYS` and `Q0_M3_S` and rerun
