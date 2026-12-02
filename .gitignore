@@ -5,5 +5,5 @@ __pycache__/
 data/raw/**/*.csv
 data/raw/**/*.json
 outputs/
-notebooks/02_hydrological_analysis_solutions.ipynb
+# notebooks/02_hydrological_analysis_solutions.ipynb
 
