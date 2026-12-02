@@ -73,17 +73,33 @@ Station information is available from the
 
 ## Use on EPFL Noto
 
-1. Clone the GitHub repository in JupyterLab.
-2. Open `notebooks/01_download_foen_discharge.ipynb` and run it from top to
-   bottom.
-3. Open `notebooks/02_hydrological_analysis.ipynb`.
-4. Set `STATION_DATA_DIR` to the folder created by Notebook 1.
-5. Set `CATCHMENT_DIR` to the output folder created by the companion
-   catchment-delineation repository, then run Notebook 2 from top to bottom.
-6. For an assigned catchment, replace station-specific paths and the optional
-   verified reference area.
-7. Open `notebooks/03_recession_analysis.ipynb` and set the station folder and
-   recession dates. This notebook can also be run directly after Notebook 1.
+1. Clone `catchment-delineation` and `foen-streamflow-analysis` side by side
+   in the same folder in JupyterLab, usually your home directory.
+2. In `catchment-delineation`, run the delineation notebook. For Seyon,
+   confirm it creates `catchment-delineation/outputs/seyon/seyon_project.gpkg`.
+3. In `foen-streamflow-analysis`, run `notebooks/01_download_foen_discharge.ipynb`.
+4. Open `notebooks/02_hydrological_analysis.ipynb` in the same repository.
+   For Seyon it finds the sibling delineation automatically. The input cell
+   prints the paths it uses.
+5. For another catchment, set `CATCHMENT_FOLDER` to the folder created under
+   `catchment-delineation/outputs/` and `STATION_DATA_DIR` to the station
+   folder from Notebook 1. Adjust the optional reference area as needed.
+6. Open `notebooks/03_recession_analysis.ipynb` and set the station folder and
+   recession dates. It can also be run directly after Notebook 1.
+
+The expected layout after running the delineation and download notebooks is:
+
+```text
+~/
+|-- catchment-delineation/
+|   \-- outputs/seyon/seyon_project.gpkg
+\-- foen-streamflow-analysis/
+    |-- data/raw/2458_Seyon_Valangin/
+    \-- notebooks/02_hydrological_analysis.ipynb
+```
+
+If you cloned the delineation repository elsewhere, edit `CATCHMENT_REPO_DIR`
+in Notebook 2 to point to the folder containing its `outputs/` directory.
 
 The downloader itself uses only Python's standard library. Notebook 2 also
 uses `pandas`, `NumPy`, `Matplotlib` and `GeoPandas`.
@@ -188,7 +204,9 @@ requirements.txt
 ```
 
 For the worked example, Notebook 2 expects the catchment output folder to
-contain `seyon_project.gpkg`. Its required layers are `watershed`, `streams`,
+contain `seyon_project.gpkg`. The same sibling layout works locally; if the
+repositories are not side by side, set `CATCHMENT_REPO_DIR` in the input cell.
+The required GeoPackage layers are `watershed`, `streams`,
 `outlet_original` and `outlet_snapped`. The notebook reads these existing
 layers and does not repeat DEM processing or watershed delineation.
 

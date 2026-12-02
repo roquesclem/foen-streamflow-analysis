@@ -23,10 +23,16 @@ therefore starts the worked example on `1980-01-01`.
 
 `02_hydrological_analysis.ipynb` validates and joins the station discharge
 record with the GeoPackage exported by the catchment-delineation exercise. It
-then introduces data completeness, specific discharge, monthly mean discharge
-and Pardé coefficients, daily seasonal climatology, flow-duration curves and
-low-flow occurrence using a fixed $Q_{347}$ threshold. The stream network is
+then introduces data completeness, specific discharge, monthly mean discharge,
+daily seasonal climatology and a full-record flow-duration curve. The stream network is
 clipped to the watershed before stream length and drainage density are calculated.
+
+The worksheet leaves the specific discharge and runoff conversion, and a
+pooled-record $Q_{347}$ calculation, for students to complete. The local
+`notebooks/02_hydrological_analysis_solutions.ipynb` copy contains worked answers
+and is ignored by Git. It also retains the full flow-duration comparison,
+the fixed reference-period threshold and low-flow analysis in section 9,
+and the annual indicators and exports in section 10.
 
 For the Seyon example, the delineated area is about `100.2 km2`, compared with
 the `112 km2` reference area entered in the notebook. This difference is a
@@ -34,12 +40,11 @@ useful teaching prompt: outlet snapping, DEM resolution, boundary definitions
 and the provenance of the reference area all require evaluation before a
 catchment-normalized hydrological quantity is interpreted.
 
-The shared reference year defaults to 2000. The split curves compare years
-before 2000 with years from 2000 onward. For Pardé, only fully observed
-calendar years are used, and each curve is normalized by its own period's
-mean annual discharge. Ask students to distinguish changes in the seasonal
-pattern from changes in absolute discharge. The period-specific flow-duration
-curves instead follow the notebook's minimum-day rule (365 days by default).
+In the instructor copy, the reference year defaults to 2000. The split curves compare years
+before 2000 with years from 2000 onward. The period-specific flow-duration
+curves follow the notebook's minimum-day rule (365 days by default).
+The separate monthly discharge calculation requires fully observed calendar
+years (365 or 366 days).
 
 The fixed station threshold is the mean of annual $Q_{347}$ values from years
 that meet the minimum-day rule before the reference year. If there are none,
